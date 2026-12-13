@@ -71,14 +71,13 @@ to allow **snd** on first start — allow it. Without this permission the engine
 runs but receives silence.
 
 If there was no prompt: System Settings → Privacy & Security → Microphone →
-enable **snd**. If it is not listed, launch the app once:
+enable **snd**. If it is not listed, run the daemon once from Terminal:
 
 ```bash
-open ~/Library/Application\ Support/snd/snd.app
-~/Library/Application\ Support/snd/snd.app/Contents/MacOS/SndDaemon &
-# approve the prompt, then:
-kill %1
-snd restart
+snd down
+"$HOME/Library/Application Support/snd/snd.app/Contents/MacOS/SndDaemon"
+# approve the prompt, then press Ctrl-C
+snd up
 ```
 
 ### 4. Check
