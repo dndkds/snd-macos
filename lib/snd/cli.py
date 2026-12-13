@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 from . import client, presets, util
 
@@ -219,10 +220,15 @@ def cmd_down(_args):
 
 
 def cmd_restart(_args):
-    target = "gui/%d/%s" % (os.getuid(), LABEL)
-    result = launchctl("kickstart", "-k", target)
-    if result.returncode != 0:
-        return cmd_up(_args)
+    try:
+        daemon_call("shutdown", restore=False)
+    except client.DaemonError:
+        pass
+    target = "gui/%d" % os.getuid()
+    launchctl("bootout", "%s/%s" % (target, LABEL))
+    time.sleep(0.5)
+    if launchctl("bootstrap", target, PLIST).returncode != 0:
+        launchctl("kickstart", "-k", "%s/%s" % (target, LABEL))
     print("sndd restarted")
     return 0
 

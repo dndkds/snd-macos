@@ -6,6 +6,17 @@ import Foundation
 // identity for the Microphone (audio capture) permission prompt. A bare
 // LaunchAgent executable often gets denied silently.
 
+var childPID: pid_t = 0
+
+func forwardSignal(_ signalNumber: Int32) {
+    if childPID > 0 {
+        kill(childPID, signalNumber)
+    }
+}
+
+signal(SIGTERM, forwardSignal)
+signal(SIGINT, forwardSignal)
+
 let home = FileManager.default.homeDirectoryForCurrentUser
 let script = home.appendingPathComponent(".local/bin/sndd").path
 let python = "/usr/bin/python3"
@@ -21,5 +32,6 @@ do {
     exit(1)
 }
 
+childPID = task.processIdentifier
 task.waitUntilExit()
 exit(task.terminationStatus)
