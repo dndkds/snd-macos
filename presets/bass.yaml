@@ -1,0 +1,8 @@
+name: bass
+description: 'Gentle bass shelf: +5 dB below 100 Hz'
+preamp: -5.5
+bands:
+- type: lowshelf
+  freq: 100.0
+  gain: 5.0
+  slope: 12.0

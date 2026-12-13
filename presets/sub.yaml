@@ -1,0 +1,19 @@
+name: sub
+description: 'Fat sub-bass: +7 dB below 55 Hz, cleaned-up low mids'
+preamp: -8.5
+bands:
+- type: lowshelf
+  freq: 55.0
+  gain: 7.0
+  q: 0.7
+- type: lowshelf
+  freq: 110.0
+  gain: 2.5
+  q: 0.7
+- type: peaking
+  freq: 300.0
+  gain: -2.0
+  q: 1.0
+- type: highpass
+  freq: 20.0
+  q: 0.707

@@ -1,0 +1,69 @@
+#compdef snd
+
+_snd_presets() {
+    local -a items
+    items=(${(f)"$(print -l ${HOME}/.config/snd/presets/*.yaml(N:t:r))"})
+    compadd -a items
+}
+
+_snd_devices() {
+    local -a items
+    items=(${(f)"$(${HOME}/.local/bin/sndwatch list 2>/dev/null | cut -f5,6 | grep -v '^BlackHole2ch_UID' | cut -f2 | sed 's/[[:space:]]*$//')"})
+    compadd -a items
+}
+
+_snd() {
+    local -a commands
+    commands=(
+        'status:show daemon and engine status'
+        'doctor:run health checks'
+        'preset:manage presets'
+        'band:edit EQ bands of the current preset'
+        'preamp:set preamp gain in dB'
+        'vol:set volume'
+        'mute:toggle or set mute'
+        'bypass:toggle or set bypass'
+        'shelf:add low/high shelf'
+        'hp:add high pass'
+        'lp:add low pass'
+        'device:list or switch output device'
+        'reload:re-apply the current preset'
+        'up:start the service'
+        'down:stop the service'
+        'restart:restart the service'
+        'panic:stop and restore direct output'
+        'log:show daemon logs'
+    )
+    if (( CURRENT == 2 )); then
+        _describe 'command' commands
+        return
+    fi
+    case $words[2] in
+        preset)
+            if (( CURRENT == 3 )); then
+                _values 'action' list show use rm new path reload edit
+            elif [[ $words[3] == (use|show|rm|path) ]]; then
+                _snd_presets
+            fi
+            ;;
+        band)
+            if (( CURRENT == 3 )); then
+                _values 'action' add set rm list clear
+            fi
+            ;;
+        device)
+            if (( CURRENT == 3 )); then
+                _values 'action' list current set
+            elif [[ $words[3] == set ]]; then
+                _snd_devices
+            fi
+            ;;
+        shelf)
+            if (( CURRENT == 3 )); then
+                _values 'shelf' low high
+            fi
+            ;;
+    esac
+}
+
+_snd "$@"

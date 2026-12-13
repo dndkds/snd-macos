@@ -1,0 +1,19 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python dependencies
+        run: python3 -m pip install pyyaml
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Type-check helpers
+        run: |
+          swiftc -typecheck native/sndwatch.swift
+          swiftc -typecheck native/SndDaemon.swift

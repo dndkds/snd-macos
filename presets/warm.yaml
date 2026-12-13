@@ -1,0 +1,12 @@
+name: warm
+description: 'Warm tilt: +2.5 dB lows, -2 dB highs'
+preamp: -3.0
+bands:
+- type: lowshelf
+  freq: 120.0
+  gain: 2.5
+  slope: 12.0
+- type: highshelf
+  freq: 6500.0
+  gain: -2.0
+  slope: 12.0

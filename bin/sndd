@@ -1,0 +1,14 @@
+#!/usr/bin/python3
+import os
+import sys
+
+_here = os.path.dirname(os.path.realpath(__file__))
+for _candidate in (os.path.join(_here, "..", "lib"), os.path.expanduser("~/.local/lib")):
+    if os.path.isdir(os.path.join(_candidate, "snd")):
+        sys.path.insert(0, _candidate)
+        break
+
+from snd.server import main
+
+if __name__ == "__main__":
+    sys.exit(main())

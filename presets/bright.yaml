@@ -1,0 +1,8 @@
+name: bright
+description: 'Air and detail: +3.5 dB above 8 kHz'
+preamp: -3.5
+bands:
+- type: highshelf
+  freq: 8000.0
+  gain: 3.5
+  slope: 12.0

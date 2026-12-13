@@ -1,0 +1,44 @@
+name: ath-m20x
+description: 'Audio-Technica ATH-M20x: Harman target (AutoEQ / Oratory1990)'
+preamp: -8.0
+bands:
+- type: lowshelf
+  freq: 105.0
+  gain: 6.8
+  q: 0.7
+- type: peaking
+  freq: 1496.0
+  gain: -2.9
+  q: 0.94
+- type: peaking
+  freq: 4437.0
+  gain: 7.7
+  q: 1.4
+- type: peaking
+  freq: 76.0
+  gain: -7.0
+  q: 0.88
+- type: peaking
+  freq: 2559.0
+  gain: -3.1
+  q: 1.82
+- type: highshelf
+  freq: 10000.0
+  gain: -0.6
+  q: 0.7
+- type: peaking
+  freq: 248.0
+  gain: 2.8
+  q: 2.38
+- type: peaking
+  freq: 137.0
+  gain: -1.6
+  q: 2.05
+- type: peaking
+  freq: 76.0
+  gain: 0.9
+  q: 2.36
+- type: peaking
+  freq: 49.0
+  gain: -0.7
+  q: 2.58

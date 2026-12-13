@@ -1,0 +1,8 @@
+name: night
+description: Loudness compensation for quiet listening
+preamp: 0.0
+bands: []
+loudness:
+  ref: -20.0
+  high: 7.0
+  low: 8.0

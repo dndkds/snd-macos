@@ -1,0 +1,15 @@
+name: voice
+description: 'Speech and podcasts: cut rumble, lift presence'
+preamp: -2.5
+bands:
+- type: highpass
+  freq: 90.0
+  q: 0.707
+- type: peaking
+  freq: 350.0
+  gain: -2.0
+  q: 1.0
+- type: peaking
+  freq: 2400.0
+  gain: 2.5
+  q: 1.0
