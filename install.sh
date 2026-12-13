@@ -34,7 +34,9 @@ PY
 
 if ! python3 -c 'import yaml' >/dev/null 2>&1; then
     say "Installing PyYAML into the user site-packages..."
-    python3 -m pip install --user --quiet pyyaml || die "run: python3 -m pip install --user pyyaml"
+    python3 -m pip install --user --quiet pyyaml \
+        || python3 -m pip install --user --quiet --break-system-packages pyyaml \
+        || die "run: python3 -m pip install --user pyyaml"
 fi
 
 case "$(uname -m)" in
