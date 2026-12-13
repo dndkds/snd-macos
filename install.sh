@@ -70,13 +70,17 @@ else
 fi
 
 say "Building snd.app (microphone permission identity)"
-rm -rf "$APP"
-install -d "$APP/Contents/MacOS"
-install -m 644 "$REPO/launchd/AppInfo.plist" "$APP/Contents/Info.plist"
-printf 'APPL????' > "$APP/Contents/PkgInfo"
-swiftc -O -o "$APP/Contents/MacOS/SndDaemon" "$REPO/native/SndDaemon.swift"
-if ! codesign --force --sign - "$APP" >/dev/null 2>&1; then
-    say "warning: ad-hoc codesign failed; microphone permission may be less reliable"
+if [[ ! -x "$APP/Contents/MacOS/SndDaemon" || "${1:-}" == "--force-app" ]]; then
+    rm -rf "$APP"
+    install -d "$APP/Contents/MacOS"
+    install -m 644 "$REPO/launchd/AppInfo.plist" "$APP/Contents/Info.plist"
+    printf 'APPL????' > "$APP/Contents/PkgInfo"
+    swiftc -O -o "$APP/Contents/MacOS/SndDaemon" "$REPO/native/SndDaemon.swift"
+    if ! codesign --force --sign - "$APP" >/dev/null 2>&1; then
+        say "warning: ad-hoc codesign failed; microphone permission may be less reliable"
+    fi
+else
+    say "Keeping existing snd.app (use --force-app to rebuild; macOS may ask for microphone access again)"
 fi
 
 for preset in "$REPO"/presets/*.yaml; do
