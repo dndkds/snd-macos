@@ -45,6 +45,8 @@
 ```bash
 curl -fL -o /tmp/BlackHole2ch-0.7.1.pkg \
   https://existential.audio/downloads/BlackHole2ch-0.7.1.pkg
+echo "57b540f27a3e29c37e310e01bee0fdfab76733087e47f997ef9dccf851400dcf  /tmp/BlackHole2ch-0.7.1.pkg" \
+  | shasum -a 256 -c -
 sudo installer -pkg /tmp/BlackHole2ch-0.7.1.pkg -target /
 sudo killall coreaudiod
 ```
