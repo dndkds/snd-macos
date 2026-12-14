@@ -59,6 +59,17 @@ def render(preset, cfg, playback_device, bypass=False):
             }
             names.append("loudness")
 
+        limiter = preset.get("limiter")
+        if limiter:
+            filters["limiter"] = {
+                "type": "Limiter",
+                "parameters": {
+                    "clip_limit": float(limiter.get("clip_limit", -0.5)),
+                    "soft_clip": bool(limiter.get("soft_clip", True)),
+                },
+            }
+            names.append("limiter")
+
     config = {
         "title": "%s%s" % (preset.get("name", "preset"), " (bypass)" if bypass else ""),
         "description": preset.get("description") or "",

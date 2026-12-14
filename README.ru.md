@@ -135,6 +135,9 @@ loudness:            # опционально
   ref: -20
   high: 7
   low: 7
+limiter:             # опционально, защита от клиппинга
+  clip_limit: -0.5
+  soft_clip: true
 ```
 
 Если в пресете есть бусты — ставь отрицательный `preamp`; счётчик `clipped`

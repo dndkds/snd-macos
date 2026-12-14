@@ -166,6 +166,9 @@ loudness:            # optional
   ref: -20
   high: 7
   low: 7
+limiter:             # optional safety net
+  clip_limit: -0.5
+  soft_clip: true
 ```
 
 Use a negative `preamp` whenever the preset boosts anything; `snd status`

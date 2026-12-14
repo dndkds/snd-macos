@@ -53,6 +53,13 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(config["filters"]["loudness"]["type"], "Loudness")
         self.assertEqual(config["filters"]["loudness"]["parameters"]["fader"], "Main")
 
+    def test_limiter_filter(self):
+        preset = dict(FLAT, limiter={"clip_limit": -0.5, "soft_clip": True})
+        config = dsp.render(preset, self.cfg, "DAC")
+        self.assertEqual(config["filters"]["limiter"]["type"], "Limiter")
+        self.assertEqual(config["filters"]["limiter"]["parameters"]["clip_limit"], -0.5)
+        self.assertIn("limiter", config["pipeline"][0]["names"])
+
     def test_band_types(self):
         for kind, expected in (("highpass", "Highpass"), ("lowpass", "Lowpass"),
                                ("notch", "Notch"), ("bandpass", "Bandpass")):

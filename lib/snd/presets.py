@@ -61,6 +61,15 @@ def normalize(preset):
             "high": float(loudness.get("high", 7.0)),
             "low": float(loudness.get("low", 7.0)),
         }
+    limiter = preset.get("limiter")
+    if limiter:
+        clip_limit = float(limiter.get("clip_limit", -0.5))
+        if not -20.0 <= clip_limit <= 0.0:
+            raise ValueError("limiter clip_limit out of range")
+        out["limiter"] = {
+            "clip_limit": clip_limit,
+            "soft_clip": bool(limiter.get("soft_clip", True)),
+        }
     return out
 
 
